@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>First Aid Emergency</title>
+    <meta name="description" content="Instant access to life-saving first aid instructions">
+    <meta name="theme-color" content="#dc2626">
+   
+    <!-- PWA Meta Tags -->
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+   
+    <!-- Preload Critical Resources -->
+    <link rel="preload" href="styles.css" as="style">
+    <link rel="preload" href="app.js" as="script">
+    <link rel="preload" href="emergencies.json" as="fetch" crossorigin>
+   
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Emergency Call Button (Always Visible) -->
+    <button id="emergency-call" class="emergency-call-btn" aria-label="Call Emergency Services">
+        📞 CALL 911
+    </button>
+ 
+    <!-- Main Container -->
+    <div id="app" class="app-container">
+        <!-- Homepage -->
+        <main id="homepage" class="page active">
+            <header class="header">
+                <h1 class="app-title">🚨 First Aid Emergency</h1>
+                <p class="app-subtitle">Tap for instant help</p>
+            </header>
+           
+            <section class="emergency-grid" id="emergency-grid">
+                <!-- Emergency cards will be dynamically loaded -->
+            </section>
+        </main>
+ 
+        <!-- Emergency Instructions Page -->
+        <main id="instructions-page" class="page">
+            <header class="instruction-header">
+                <button id="back-btn" class="nav-btn back-btn" aria-label="Go back">← Back</button>
+                <h2 id="emergency-title" class="emergency-title"></h2>
+                <div id="progress-indicator" class="progress-indicator"></div>
+            </header>
+           
+            <section class="instruction-content">
+                <div id="step-container" class="step-container">
+                    <div id="step-number" class="step-number"></div>
+                    <div id="step-instruction" class="step-instruction"></div>
+                    <div id="step-illustration" class="step-illustration"></div>
+                </div>
+               
+                <nav class="step-navigation">
+                    <button id="prev-btn" class="nav-btn prev-btn">← Previous</button>
+                    <button id="next-btn" class="nav-btn next-btn">Next →</button>
+                </nav>
+            </section>
+        </main>
+    </div>
+ 
+    <!-- Loading Indicator -->
+    <div id="loading" class="loading hidden">
+        <div class="loading-spinner"></div>
+        <p>Loading emergency instructions...</p>
+    </div>
+ 
+    <!-- Audio Controls (Hidden) -->
+    <audio id="audio-player" preload="none"></audio>
+ 
+    <script src="app.js"></script>
+</body>
+</html>
+ 
+ 
